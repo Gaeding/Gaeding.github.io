@@ -15264,7 +15264,7 @@ r.toString
 A.eW(r)
 q=a.j(0,"swipeEdge")
 q.toString
-return new A.jb(s,r,B.AK[A.eV(q)])},
+return new A.jb(s,r,B.AJ[A.eV(q)])},
 tU:function tU(a,b){this.a=a
 this.b=b},
 jb:function jb(a,b,c){this.a=a
@@ -20714,7 +20714,7 @@ l.push(new A.eN(n[0],n[1],n[2],n[3],B.fZ[m]))}return l},
 cz(a){var s,r,q=this.a
 q===$&&A.a()
 s=q.a.getGlyphPositionAtCoordinate(a.a,a.b)
-r=B.AL[J.Y(s.affinity.value)]
+r=B.AK[J.Y(s.affinity.value)]
 return new A.aa(J.Y(s.pos),r)},
 za(a){var s=this.a
 s===$&&A.a()
@@ -21025,7 +21025,7 @@ A.k5.prototype={
 D(){return"CanvasKitVariant."+this.b}}
 A.NU.prototype={
 gjd(){var s=this.b,r=s==null?null:s.canvasKitVariant
-return A.ah6(B.AR,r==null?"auto":r)},
+return A.ah6(B.AQ,r==null?"auto":r)},
 gG6(){var s=this.b
 s=s==null?null:s.canvasKitForceCpuOnly
 return s==null?!1:s},
@@ -35804,7 +35804,7 @@ A.nW.prototype={
 D(){return"_CornerId."+this.b}}
 A.ie.prototype={}
 A.mR.prototype={
-hj(){var s,r,q,p=this,o=A.anc(B.AU,new A.SP(p,p.b.gaN().a4(0,p.a.gaN()))),n=p.a
+hj(){var s,r,q,p=this,o=A.anc(B.AT,new A.SP(p,p.b.gaN().a4(0,p.a.gaN()))),n=p.a
 n.toString
 s=o.a
 r=p.kg(n,s)
@@ -36902,7 +36902,7 @@ gjO(){return B.jB},
 vW(a,b,c,d,e,f){return A.agl(a,b,c,d,e,f)}}
 A.AS.prototype={
 OD(a){var s=t.dM
-s=A.X(new A.af(B.AT,new A.TU(a),s),s.h("am.E"))
+s=A.X(new A.af(B.AS,new A.TU(a),s),s.h("am.E"))
 return s},
 i(a,b){if(b==null)return!1
 if(this===b)return!0
@@ -58058,14 +58058,14 @@ Z(a){var s=null
 return new A.r9(B.EO,"Marcel G\xe4ding - Portfolio",A.a5Z(s,A.a7Y(B.jg,B.M,s,s,B.bL),"Segoe UI",!0),!1,s)}}
 A.B4.prototype={
 Z(a){var s=this,r=null,q="Wissenschaftliche Hilfskraft",p="Fraunhofer-Institut f\xfcr Siliziumtechnologie ISIT",o="Technische Universit\xe4t Braunschweig",n=A.cm(a,r,t.w).w.a.a<850,m=n?16:40,l=n?16:24,k=A.k3(16),j=A.c([new A.fB(0,B.ir,A.bN(13,B.m.P()>>>16&255,B.m.P()>>>8&255,B.m.P()&255),B.DA,20)],t.xq),i=n?24:50,h=t.E
-return new A.te(new A.CG(A.a4J(A.mn(new A.kb(B.vS,new A.n0(new A.bB(i,i,i,i),A.yC(A.c([s.OQ(n),B.uC,B.jx,B.uC,s.ot("Professionelles Profil"),B.uz,B.LG,B.hT,s.ot("Berufserfahrung"),B.uB,s.hh("Vishay Siliconix Itzehoe","Verantwortlich f\xfcr die MOSFET-Herstellung im Bereich der R\xfcckseitenmetallisierung (Back-side Metallization). Planung und Durchf\xfchrung von Testreihen zur kontinuierlichen Prozessverbesserung sowie Definition der Kontrollstrategie f\xfcr das Prozessmodul inklusive SPC. Optimierung und Dokumentation aller Prozessabl\xe4ufe.",B.z0,"Seit 08/2023","Process Engineer Backmetal"),s.hh("Basler AG","Optimierung und Dokumentation kritischer Fertigungsabl\xe4ufe in der Elektronikproduktion sowie gezielte Entwicklung von Rework-Prozessen.",B.yZ,"02/2023 \u2013 08/2023","Electronics Production Technologist"),s.hh("MinkTec GmbH","CAD-gest\xfctzte Entwicklung eines innovativen Sensorgeh\xe4uses. Verantwortung f\xfcr die Fertigung und Analyse von Prototypen im hauseigenen 3D-Druck-Labor.",B.z4,"10/2021 \u2013 06/2022",q),s.hh("Institut f\xfcr Mikrotechnik (TU Braunschweig)","Entwicklung und Reinraum-Fertigung von siliziumbasierten MEMS-Drucksensoren. Praktische Anwendung von Kerntechnologien im Reinraum, darunter Fotolithografie, Beschichtungs- (CVD, PVD) und \xc4tzprozesse.",B.z5,"03/2015 \u2013 03/2021",q),s.hh(p,"Technische \xdcberwachung, Dokumentation und operative Begleitung von zukunftsweisenden Forschungsprojekten in der Mikrosystemtechnik.",B.yX,"06/2013 \u2013 07/2014","Mikrotechnologe / Forschung"),s.hh(p,"Fundierte Ausbildung mit dem Schwerpunkt Mikrosystemtechnik, Reinraum-Fertigungsprozesse und Halbleiter-Strukturen.",B.yW,"08/2010 \u2013 05/2013","Ausbildung zum Mikrotechnologen"),B.hT,s.ot("Akademischer Werdegang"),B.uB,s.hh(o,"Abschlussnote: 1,8. Studienarbeit (Note: 1,3): Simulationsgest\xfctzte Entwurfskonzeption und Prozessentwicklung zur Herstellung sensitiver Titan-Membranen mittels D\xfcnnschichttechnik und Trocken\xe4tzverfahren im Fachlabor f\xfcr Lab-on-Chip sowie Beschichtungs- und Oberfl\xe4chentechnik.",B.jO,"10/2019 \u2013 12/2022","Master of Science: Mechatronik (Maschinenbau)"),s.hh(o,"Schwerpunkt: Allgemeiner Maschinenbau. Bachelorarbeit (Note: 1,3): Entwicklung von siliziumbasierten MEMS-Drucksensoren.",B.jO,"10/2014 \u2013 03/2020","Bachelor of Science: Maschinenbau"),s.hh("Berufsbildungszentrum Schleswig","Abitur mit dem fachlichen Schwerpunkt Maschinenbau.",B.z1,"08/2007 \u2013 06/2010","Allgemeine Hochschulreife"),B.hT,s.ot("Technische Kompetenzen & Skills"),B.uA,B.LI,B.uE,A.a69(A.c([s.mb("Lithografie",!0),s.mb("CVD (Chemical Vapor Deposition)",!0),s.mb("PVD (Physical Vapor Deposition)",!0),s.mb("Back-side Metallization",!0),s.e0("SPC (Statistical Process Control)"),s.e0("Geh\xe4usebest\xfcckung (Housing Assembly)"),s.e0("Wire & Ribbon Bonding"),s.e0("Anodisches Bonden (Anodic Bonding)"),s.e0("Klebprozesse & L\xf6tprozesse"),s.e0("Reinraum-Prozesse (Cleanroom)")],h),8,8),B.uA,B.LF,B.uE,A.a69(A.c([s.e0("Creo Parametric (Fortgeschritten)"),s.e0("ANSYS (Grundkenntnisse)"),s.e0("C++ (Grundkenntnisse)"),s.e0("MS Office (Exzellent)"),s.e0("Deutsch (Muttersprache, C2)"),s.e0("Englisch (Flie\xdfend, C1)"),s.e0("D\xe4nisch (Grundkenntnisse, A2)")],h),8,8),B.GR,B.jx,B.GQ,B.Fa],h),B.ae),r),r),r,new A.dC(B.i,r,r,k,j,r,B.aF),r,new A.bB(l,m,l,m),r,r),r,r),r),B.y_,r)},
+return new A.te(new A.CG(A.a4J(A.mn(new A.kb(B.vS,new A.n0(new A.bB(i,i,i,i),A.yC(A.c([s.OQ(n),B.uC,B.jx,B.uC,s.ot("Professionelles Profil"),B.uz,B.LH,B.hT,s.ot("Berufserfahrung"),B.uB,s.hh("Vishay Siliconix Itzehoe","Verantwortlich f\xfcr die MOSFET-Herstellung im Bereich der R\xfcckseitenmetallisierung (Back-side Metallization). Planung und Durchf\xfchrung von Testreihen zur kontinuierlichen Prozessverbesserung sowie Definition der Kontrollstrategie f\xfcr das Prozessmodul inklusive SPC. Optimierung und Dokumentation aller Prozessabl\xe4ufe.",B.z0,"Seit 08/2023","Process Engineer Backmetal"),s.hh("Basler AG","Optimierung und Dokumentation kritischer Fertigungsabl\xe4ufe in der Elektronikproduktion sowie gezielte Entwicklung von Rework-Prozessen.",B.yZ,"02/2023 \u2013 08/2023","Electronics Production Technologist"),s.hh("MinkTec GmbH","CAD-gest\xfctzte Entwicklung eines innovativen Sensorgeh\xe4uses. Verantwortung f\xfcr die Fertigung und Analyse von Prototypen im hauseigenen 3D-Druck-Labor.",B.z4,"10/2021 \u2013 06/2022",q),s.hh("Institut f\xfcr Mikrotechnik (TU Braunschweig)","Entwicklung und Reinraum-Fertigung von siliziumbasierten MEMS-Drucksensoren. Praktische Anwendung von Kerntechnologien im Reinraum, darunter Fotolithografie, Beschichtungs- (CVD, PVD) und \xc4tzprozesse.",B.z5,"03/2015 \u2013 03/2021",q),s.hh(p,"Technische \xdcberwachung, Dokumentation und operative Begleitung von zukunftsweisenden Forschungsprojekten in der Mikrosystemtechnik.",B.yX,"06/2013 \u2013 07/2014","Mikrotechnologe / Forschung"),s.hh(p,"Fundierte Ausbildung mit dem Schwerpunkt Mikrosystemtechnik, Reinraum-Fertigungsprozesse und Halbleiter-Strukturen.",B.yW,"08/2010 \u2013 05/2013","Ausbildung zum Mikrotechnologen"),B.hT,s.ot("Akademischer Werdegang"),B.uB,s.hh(o,"Abschlussnote: 1,8. Studienarbeit (Note: 1,3): Simulationsgest\xfctzte Entwurfskonzeption und Prozessentwicklung zur Herstellung sensitiver Titan-Membranen mittels D\xfcnnschichttechnik und Trocken\xe4tzverfahren im Fachlabor f\xfcr Lab-on-Chip sowie Beschichtungs- und Oberfl\xe4chentechnik.",B.jO,"10/2019 \u2013 12/2022","Master of Science: Mechatronik (Maschinenbau)"),s.hh(o,"Schwerpunkt: Allgemeiner Maschinenbau. Bachelorarbeit (Note: 1,3): Entwicklung von siliziumbasierten MEMS-Drucksensoren.",B.jO,"10/2014 \u2013 03/2020","Bachelor of Science: Maschinenbau"),s.hh("Berufsbildungszentrum Schleswig","Abitur mit dem fachlichen Schwerpunkt Maschinenbau.",B.z1,"08/2007 \u2013 06/2010","Allgemeine Hochschulreife"),B.hT,s.ot("Technische Kompetenzen & Skills"),B.uA,B.LI,B.uE,A.a69(A.c([s.mb("Lithografie",!0),s.mb("CVD (Chemical Vapor Deposition)",!0),s.mb("PVD (Physical Vapor Deposition)",!0),s.mb("Back-side Metallization",!0),s.e0("SPC (Statistical Process Control)"),s.e0("Geh\xe4usebest\xfcckung (Housing Assembly)"),s.e0("Wire & Ribbon Bonding"),s.e0("Anodisches Bonden (Anodic Bonding)"),s.e0("Klebprozesse & L\xf6tprozesse"),s.e0("Reinraum-Prozesse (Cleanroom)")],h),8,8),B.uA,B.LG,B.uE,A.a69(A.c([s.e0("Creo Parametric (Fortgeschritten)"),s.e0("ANSYS (Grundkenntnisse)"),s.e0("C++ (Grundkenntnisse)"),s.e0("MS Office (Exzellent)"),s.e0("Deutsch (Muttersprache, C2)"),s.e0("Englisch (Flie\xdfend, C1)"),s.e0("D\xe4nisch (Grundkenntnisse, A2)")],h),8,8),B.GR,B.jx,B.GQ,B.F9],h),B.ae),r),r),r,new A.dC(B.i,r,r,k,j,r,B.aF),r,new A.bB(l,m,l,m),r,r),r,r),r),B.y_,r)},
 OQ(a){var s,r,q,p,o=null,n=A.k3(12)
 n=A.a7S(n,new A.qG(A.ajG(o,o,new A.pa("assets/Profil.png",o,o)),new A.Uy(),130,160,B.vT,o))
 s=a?0:30
 s=A.a5P(o,a?20:0,s)
 r=a?0:1
 q=t.E
-p=A.c([n,s,A.a54(A.yC(A.c([B.LL,B.uD,B.LM,B.uz,A.a69(A.c([B.Fb,A.VH(A.c([B.z9,B.hS,A.nx("gaeding_marcel@web.de",B.hX)],q),B.av,B.aA,B.e6),B.F9],q),8,20)],q),B.ae),r)],q)
+p=A.c([n,s,A.a54(A.yC(A.c([B.LL,B.uD,B.LM,B.uz,A.a69(A.c([B.Fa,A.VH(A.c([B.z9,B.hS,A.nx("marcel.gaeding@gaeding.info",B.hX)],q),B.av,B.aA,B.e6),B.Fb],q),8,20)],q),B.ae),r)],q)
 return a?A.yC(p,B.ae):A.VH(p,B.av,B.aA,B.bQ)},
 ot(a){var s=null
 return A.yC(A.c([A.nx(a,B.IY),B.uD,A.mn(s,s,new A.dC(B.bL,s,s,A.k3(2),s,s,B.aF),4,s,s,60)],t.E),B.ae)},
@@ -60717,8 +60717,8 @@ B.zq=new A.fL(B.zi,!1,0,"png")
 B.zg=new A.hK(B.Bf,B.zq,0,"png")
 B.Bg=s([71,73,70,56,55,97],t.Z)
 B.zf=new A.hK(B.Bg,B.dT,1,"gif87a")
-B.AS=s([71,73,70,56,57,97],t.Z)
-B.ze=new A.hK(B.AS,B.dT,2,"gif89a")
+B.AR=s([71,73,70,56,57,97],t.Z)
+B.ze=new A.hK(B.AR,B.dT,2,"gif89a")
 B.zQ=s([255,216,255],t.Z)
 B.zj=new A.iS(2,"jpeg")
 B.zu=new A.fL(B.zj,!1,3,"jpeg")
@@ -60751,22 +60751,22 @@ B.N2=new A.ig(6,0.11)
 B.N0=new A.ig(8,0.12)
 B.N_=new A.ig(12,0.14)
 B.k1=s([B.MZ,B.N3,B.N1,B.N2,B.N0,B.N_],A.ac("t<ig>"))
-B.AJ=s([-1,0,0,1,0,0,-1,0,1,0,0,0,-1,1,0,1,1,1,1,0],t.n)
+B.AI=s([-1,0,0,1,0,0,-1,0,1,0,0,0,-1,1,0,1,1,1,1,0],t.n)
 B.uH=new A.tU(0,"left")
 B.uI=new A.tU(1,"right")
-B.AK=s([B.uH,B.uI],A.ac("t<tU>"))
+B.AJ=s([B.uH,B.uI],A.ac("t<tU>"))
 B.ab=new A.tY(0,"upstream")
 B.p=new A.tY(1,"downstream")
-B.AL=s([B.ab,B.p],A.ac("t<tY>"))
+B.AK=s([B.ab,B.p],A.ac("t<tY>"))
 B.ai=new A.u1(0,"rtl")
 B.Z=new A.u1(1,"ltr")
 B.fZ=s([B.ai,B.Z],A.ac("t<u1>"))
 B.x5=new A.k5(0,"auto")
 B.x6=new A.k5(1,"full")
 B.x7=new A.k5(2,"chromium")
-B.AR=s([B.x5,B.x6,B.x7,B.ba],A.ac("t<k5>"))
+B.AQ=s([B.x5,B.x6,B.x7,B.ba],A.ac("t<k5>"))
 B.c4=new A.dx(1,"fuchsia")
-B.AT=s([B.at,B.c4,B.aa,B.bs,B.bt,B.bu],A.ac("t<dx>"))
+B.AS=s([B.at,B.c4,B.aa,B.bs,B.bt,B.bu],A.ac("t<dx>"))
 B.vb=new A.nW(0,"topLeft")
 B.ve=new A.nW(3,"bottomRight")
 B.MU=new A.ie(B.vb,B.ve)
@@ -60775,7 +60775,7 @@ B.vc=new A.nW(1,"topRight")
 B.vd=new A.nW(2,"bottomLeft")
 B.MV=new A.ie(B.vc,B.vd)
 B.MW=new A.ie(B.vd,B.vc)
-B.AU=s([B.MU,B.MX,B.MV,B.MW],A.ac("t<ie>"))
+B.AT=s([B.MU,B.MX,B.MV,B.MW],A.ac("t<ie>"))
 B.AW=s(["click","scroll"],t.s)
 B.vY=new A.xH()
 B.hu=new A.Ch(1,"page")
@@ -61353,28 +61353,28 @@ B.Ai=s([54,null,null,8589935158],t.Z)
 B.Aj=s([55,null,null,8589935159],t.Z)
 B.Ak=s([56,null,null,8589935160],t.Z)
 B.Am=s([57,null,null,8589935161],t.Z)
-B.AM=s([8589934852,8589934852,8589934853,null],t.Z)
+B.AL=s([8589934852,8589934852,8589934853,null],t.Z)
 B.zV=s([4294967555,null,4294967555,null],t.Z)
 B.zW=s([4294968065,null,null,8589935154],t.Z)
 B.zX=s([4294968066,null,null,8589935156],t.Z)
 B.zY=s([4294968067,null,null,8589935158],t.Z)
 B.zZ=s([4294968068,null,null,8589935160],t.Z)
 B.A3=s([4294968321,null,null,8589935157],t.Z)
-B.AN=s([8589934848,8589934848,8589934849,null],t.Z)
+B.AM=s([8589934848,8589934848,8589934849,null],t.Z)
 B.zU=s([4294967423,null,null,8589935150],t.Z)
 B.A_=s([4294968069,null,null,8589935153],t.Z)
 B.zT=s([4294967309,null,null,8589935117],t.Z)
 B.A0=s([4294968070,null,null,8589935159],t.Z)
 B.A4=s([4294968327,null,null,8589935152],t.Z)
-B.AO=s([8589934854,8589934854,8589934855,null],t.Z)
+B.AN=s([8589934854,8589934854,8589934855,null],t.Z)
 B.A1=s([4294968071,null,null,8589935155],t.Z)
 B.A2=s([4294968072,null,null,8589935161],t.Z)
-B.AP=s([8589934850,8589934850,8589934851,null],t.Z)
-B.p4=new A.cl(["*",B.A5,"+",B.A6,"-",B.A7,".",B.A8,"/",B.A9,"0",B.Aa,"1",B.Ab,"2",B.Ad,"3",B.Af,"4",B.Ag,"5",B.Ah,"6",B.Ai,"7",B.Aj,"8",B.Ak,"9",B.Am,"Alt",B.AM,"AltGraph",B.zV,"ArrowDown",B.zW,"ArrowLeft",B.zX,"ArrowRight",B.zY,"ArrowUp",B.zZ,"Clear",B.A3,"Control",B.AN,"Delete",B.zU,"End",B.A_,"Enter",B.zT,"Home",B.A0,"Insert",B.A4,"Meta",B.AO,"PageDown",B.A1,"PageUp",B.A2,"Shift",B.AP],A.ac("cl<y,Q<o?>>"))
+B.AO=s([8589934850,8589934850,8589934851,null],t.Z)
+B.p4=new A.cl(["*",B.A5,"+",B.A6,"-",B.A7,".",B.A8,"/",B.A9,"0",B.Aa,"1",B.Ab,"2",B.Ad,"3",B.Af,"4",B.Ag,"5",B.Ah,"6",B.Ai,"7",B.Aj,"8",B.Ak,"9",B.Am,"Alt",B.AL,"AltGraph",B.zV,"ArrowDown",B.zW,"ArrowLeft",B.zX,"ArrowRight",B.zY,"ArrowUp",B.zZ,"Clear",B.A3,"Control",B.AM,"Delete",B.zU,"End",B.A_,"Enter",B.zT,"Home",B.A0,"Insert",B.A4,"Meta",B.AN,"PageDown",B.A1,"PageUp",B.A2,"Shift",B.AO],A.ac("cl<y,Q<o?>>"))
 B.Al=s([B.kd,null,null,B.oU],t.L)
 B.B8=s([B.oG,null,null,B.oV],t.L)
 B.AA=s([B.oH,null,null,B.oW],t.L)
-B.AQ=s([B.oI,null,null,B.bj],t.L)
+B.AP=s([B.oI,null,null,B.bj],t.L)
 B.zN=s([B.oJ,null,null,B.oX],t.L)
 B.Bh=s([B.oK,null,null,B.hc],t.L)
 B.Be=s([B.oL,null,null,B.cQ],t.L)
@@ -61388,22 +61388,22 @@ B.B9=s([B.oS,null,null,B.bn],t.L)
 B.Ba=s([B.oT,null,null,B.cT],t.L)
 B.As=s([B.cO,B.cO,B.e4,null],t.L)
 B.Bi=s([B.e0,null,B.e0,null],t.L)
-B.AD=s([B.ay,null,null,B.bk],t.L)
-B.AE=s([B.ao,null,null,B.bl],t.L)
-B.AF=s([B.ap,null,null,B.bm],t.L)
+B.AC=s([B.ay,null,null,B.bk],t.L)
+B.AD=s([B.ao,null,null,B.bl],t.L)
+B.AE=s([B.ap,null,null,B.bm],t.L)
 B.Bj=s([B.az,null,null,B.bn],t.L)
 B.Bb=s([B.h5,null,null,B.hd],t.L)
 B.At=s([B.cM,B.cM,B.e3,null],t.L)
 B.AV=s([B.Y,null,null,B.bj],t.L)
-B.AG=s([B.bh,null,null,B.cQ],t.L)
+B.AF=s([B.bh,null,null,B.cQ],t.L)
 B.Ao=s([B.e_,null,null,B.hb],t.L)
-B.AH=s([B.bi,null,null,B.cS],t.L)
+B.AG=s([B.bi,null,null,B.cS],t.L)
 B.Bc=s([B.h6,null,null,B.hc],t.L)
 B.Au=s([B.cP,B.cP,B.e5,null],t.L)
-B.AI=s([B.cK,null,null,B.cR],t.L)
+B.AH=s([B.cK,null,null,B.cR],t.L)
 B.AY=s([B.cL,null,null,B.cT],t.L)
 B.Av=s([B.bP,B.bP,B.cN,null],t.L)
-B.D1=new A.cl(["*",B.Al,"+",B.B8,"-",B.AA,".",B.AQ,"/",B.zN,"0",B.Bh,"1",B.Be,"2",B.Ar,"3",B.Bk,"4",B.Bd,"5",B.Ap,"6",B.zR,"7",B.Ay,"8",B.B9,"9",B.Ba,"Alt",B.As,"AltGraph",B.Bi,"ArrowDown",B.AD,"ArrowLeft",B.AE,"ArrowRight",B.AF,"ArrowUp",B.Bj,"Clear",B.Bb,"Control",B.At,"Delete",B.AV,"End",B.AG,"Enter",B.Ao,"Home",B.AH,"Insert",B.Bc,"Meta",B.Au,"PageDown",B.AI,"PageUp",B.AY,"Shift",B.Av],A.ac("cl<y,Q<e?>>"))
+B.D1=new A.cl(["*",B.Al,"+",B.B8,"-",B.AA,".",B.AP,"/",B.zN,"0",B.Bh,"1",B.Be,"2",B.Ar,"3",B.Bk,"4",B.Bd,"5",B.Ap,"6",B.zR,"7",B.Ay,"8",B.B9,"9",B.Ba,"Alt",B.As,"AltGraph",B.Bi,"ArrowDown",B.AC,"ArrowLeft",B.AD,"ArrowRight",B.AE,"ArrowUp",B.Bj,"Clear",B.Bb,"Control",B.At,"Delete",B.AV,"End",B.AF,"Enter",B.Ao,"Home",B.AG,"Insert",B.Bc,"Meta",B.Au,"PageDown",B.AH,"PageUp",B.AY,"Shift",B.Av],A.ac("cl<y,Q<e?>>"))
 B.Dv={KeyA:0,KeyB:1,KeyC:2,KeyD:3,KeyE:4,KeyF:5,KeyG:6,KeyH:7,KeyI:8,KeyJ:9,KeyK:10,KeyL:11,KeyM:12,KeyN:13,KeyO:14,KeyP:15,KeyQ:16,KeyR:17,KeyS:18,KeyT:19,KeyU:20,KeyV:21,KeyW:22,KeyX:23,KeyY:24,KeyZ:25,Digit1:26,Digit2:27,Digit3:28,Digit4:29,Digit5:30,Digit6:31,Digit7:32,Digit8:33,Digit9:34,Digit0:35,Minus:36,Equal:37,BracketLeft:38,BracketRight:39,Backslash:40,Semicolon:41,Quote:42,Backquote:43,Comma:44,Period:45,Slash:46}
 B.p5=new A.bh(B.Dv,["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z","1","2","3","4","5","6","7","8","9","0","-","=","[","]","\\",";","'","`",",",".","/"],t.hD)
 B.Ds={Abort:0,Again:1,AltLeft:2,AltRight:3,ArrowDown:4,ArrowLeft:5,ArrowRight:6,ArrowUp:7,AudioVolumeDown:8,AudioVolumeMute:9,AudioVolumeUp:10,Backquote:11,Backslash:12,Backspace:13,BracketLeft:14,BracketRight:15,BrightnessDown:16,BrightnessUp:17,BrowserBack:18,BrowserFavorites:19,BrowserForward:20,BrowserHome:21,BrowserRefresh:22,BrowserSearch:23,BrowserStop:24,CapsLock:25,Comma:26,ContextMenu:27,ControlLeft:28,ControlRight:29,Convert:30,Copy:31,Cut:32,Delete:33,Digit0:34,Digit1:35,Digit2:36,Digit3:37,Digit4:38,Digit5:39,Digit6:40,Digit7:41,Digit8:42,Digit9:43,DisplayToggleIntExt:44,Eject:45,End:46,Enter:47,Equal:48,Escape:49,Esc:50,F1:51,F10:52,F11:53,F12:54,F13:55,F14:56,F15:57,F16:58,F17:59,F18:60,F19:61,F2:62,F20:63,F21:64,F22:65,F23:66,F24:67,F3:68,F4:69,F5:70,F6:71,F7:72,F8:73,F9:74,Find:75,Fn:76,FnLock:77,GameButton1:78,GameButton10:79,GameButton11:80,GameButton12:81,GameButton13:82,GameButton14:83,GameButton15:84,GameButton16:85,GameButton2:86,GameButton3:87,GameButton4:88,GameButton5:89,GameButton6:90,GameButton7:91,GameButton8:92,GameButton9:93,GameButtonA:94,GameButtonB:95,GameButtonC:96,GameButtonLeft1:97,GameButtonLeft2:98,GameButtonMode:99,GameButtonRight1:100,GameButtonRight2:101,GameButtonSelect:102,GameButtonStart:103,GameButtonThumbLeft:104,GameButtonThumbRight:105,GameButtonX:106,GameButtonY:107,GameButtonZ:108,Help:109,Home:110,Hyper:111,Insert:112,IntlBackslash:113,IntlRo:114,IntlYen:115,KanaMode:116,KeyA:117,KeyB:118,KeyC:119,KeyD:120,KeyE:121,KeyF:122,KeyG:123,KeyH:124,KeyI:125,KeyJ:126,KeyK:127,KeyL:128,KeyM:129,KeyN:130,KeyO:131,KeyP:132,KeyQ:133,KeyR:134,KeyS:135,KeyT:136,KeyU:137,KeyV:138,KeyW:139,KeyX:140,KeyY:141,KeyZ:142,KeyboardLayoutSelect:143,Lang1:144,Lang2:145,Lang3:146,Lang4:147,Lang5:148,LaunchApp1:149,LaunchApp2:150,LaunchAssistant:151,LaunchControlPanel:152,LaunchMail:153,LaunchScreenSaver:154,MailForward:155,MailReply:156,MailSend:157,MediaFastForward:158,MediaPause:159,MediaPlay:160,MediaPlayPause:161,MediaRecord:162,MediaRewind:163,MediaSelect:164,MediaStop:165,MediaTrackNext:166,MediaTrackPrevious:167,MetaLeft:168,MetaRight:169,MicrophoneMuteToggle:170,Minus:171,NonConvert:172,NumLock:173,Numpad0:174,Numpad1:175,Numpad2:176,Numpad3:177,Numpad4:178,Numpad5:179,Numpad6:180,Numpad7:181,Numpad8:182,Numpad9:183,NumpadAdd:184,NumpadBackspace:185,NumpadClear:186,NumpadClearEntry:187,NumpadComma:188,NumpadDecimal:189,NumpadDivide:190,NumpadEnter:191,NumpadEqual:192,NumpadMemoryAdd:193,NumpadMemoryClear:194,NumpadMemoryRecall:195,NumpadMemoryStore:196,NumpadMemorySubtract:197,NumpadMultiply:198,NumpadParenLeft:199,NumpadParenRight:200,NumpadSubtract:201,Open:202,PageDown:203,PageUp:204,Paste:205,Pause:206,Period:207,Power:208,PrintScreen:209,PrivacyScreenToggle:210,Props:211,Quote:212,Resume:213,ScrollLock:214,Select:215,SelectTask:216,Semicolon:217,ShiftLeft:218,ShiftRight:219,ShowAllWindows:220,Slash:221,Sleep:222,Space:223,Super:224,Suspend:225,Tab:226,Turbo:227,Undo:228,WakeUp:229,ZoomToggle:230}
@@ -61813,23 +61813,23 @@ B.ei=new A.nb(0,"pop")
 B.c1=new A.nb(1,"doNotPop")
 B.tR=new A.nb(2,"bubble")
 B.b4=new A.Zc(1,"down")
-B.z3=new A.dq(58530,"MaterialIcons",!1)
-B.zb=new A.iP(B.z3,18,B.ct,null,null)
-B.hS=new A.cT(6,null,null,null)
-B.hX=new A.i(!0,B.ct,null,null,null,null,14,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.LH=new A.eh("(+49) 0151 240 70 851",null,B.hX,null,null)
-B.AB=s([B.zb,B.hS,B.LH],t.E)
-B.F9=new A.ld(B.al,B.aA,B.e6,B.av,null,B.b4,null,0,B.AB,null)
 B.uX=new A.i(!0,B.jn,null,null,null,null,13,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.LN=new A.eh("\xa9 2026 Marcel G\xe4ding. Alle Rechte vorbehalten.",null,B.uX,null,null)
 B.LK=new A.eh("Erstellt mit Flutter Web \ud83d\ude80",null,B.uX,null,null)
 B.zS=s([B.LN,B.LK],t.E)
-B.Fa=new A.ld(B.al,B.hg,B.bQ,B.av,null,B.b4,null,0,B.zS,null)
+B.F9=new A.ld(B.al,B.hg,B.bQ,B.av,null,B.b4,null,0,B.zS,null)
 B.z_=new A.dq(58283,"MaterialIcons",!1)
 B.z8=new A.iP(B.z_,18,B.ct,null,null)
+B.hS=new A.cT(6,null,null,null)
+B.hX=new A.i(!0,B.ct,null,null,null,null,14,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.LJ=new A.eh("Itzehoe, Deutschland",null,B.hX,null,null)
-B.AC=s([B.z8,B.hS,B.LJ],t.E)
-B.Fb=new A.ld(B.al,B.aA,B.e6,B.av,null,B.b4,null,0,B.AC,null)
+B.AB=s([B.z8,B.hS,B.LJ],t.E)
+B.Fa=new A.ld(B.al,B.aA,B.e6,B.av,null,B.b4,null,0,B.AB,null)
+B.z3=new A.dq(58530,"MaterialIcons",!1)
+B.zb=new A.iP(B.z3,18,B.ct,null,null)
+B.LF=new A.eh("(+49) ",null,B.hX,null,null)
+B.AU=s([B.zb,B.hS,B.LF],t.E)
+B.Fb=new A.ld(B.al,B.aA,B.e6,B.av,null,B.b4,null,0,B.AU,null)
 B.Fc=new A.C1(null,null)
 B.c2=new A.le(0,"idle")
 B.Fd=new A.le(1,"transientCallbacks")
@@ -62332,9 +62332,9 @@ B.KL=new A.i(!0,B.m,null,".AppleSystemUIFont",null,null,null,null,null,null,null
 B.HL=new A.i(!0,B.m,null,".AppleSystemUIFont",null,null,null,null,null,null,null,null,null,null,null,null,null,B.e,null,null,null,"blackRedwoodCity labelSmall",null,null,null,null)
 B.LE=new A.cu(B.Jq,B.Ir,B.Jr,B.JZ,B.I5,B.Ic,B.IK,B.JM,B.J1,B.Kw,B.HB,B.HW,B.Ks,B.KL,B.HL)
 B.uW=new A.i(!0,B.jo,null,null,null,null,16,B.b_,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.LF=new A.eh("IT, CAD & Sprachen:",null,B.uW,null,null)
+B.LG=new A.eh("IT, CAD & Sprachen:",null,B.uW,null,null)
 B.KK=new A.i(!0,B.j2,null,null,null,null,16,null,null,null,null,null,1.6,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.LG=new A.eh("Erfahrener Prozessingenieur im Bereich der Halbleitertechnologie und Mikrosystemtechnik mit fundierten Kenntnissen \xfcber die gesamte Wertsch\xf6pfungskette elektronischer Bauelemente. Spezialisiert auf die Optimierung und Dokumentation komplexer Fertigungsabl\xe4ufe im Reinraum, D\xfcnnschichttechnologien sowie die Implementierung robuster Kontrollstrategien (SPC).",null,B.KK,null,null)
+B.LH=new A.eh("Erfahrener Prozessingenieur im Bereich der Halbleitertechnologie und Mikrosystemtechnik mit fundierten Kenntnissen \xfcber die gesamte Wertsch\xf6pfungskette elektronischer Bauelemente. Spezialisiert auf die Optimierung und Dokumentation komplexer Fertigungsabl\xe4ufe im Reinraum, D\xfcnnschichttechnologien sowie die Implementierung robuster Kontrollstrategien (SPC).",null,B.KK,null,null)
 B.LI=new A.eh("Halbleitertechnologie & Prozesse:",null,B.uW,null,null)
 B.K9=new A.i(!0,B.jb,null,null,null,null,40,B.jK,null,-1,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.LL=new A.eh("Marcel G\xe4ding",null,B.K9,null,null)
@@ -62679,7 +62679,7 @@ r($,"amL","aeA",()=>A.amk())
 r($,"at4","aeY",()=>A.c_().gHo()+"roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2")
 r($,"asw","aey",()=>A.am8(A.oE(A.oE(A.hs(),"window"),"FinalizationRegistry"),A.hk(new A.a39())))
 r($,"atH","afn",()=>new A.Tu())
-s($,"asC","aeC",()=>A.aiw(B.AJ))
+s($,"asC","aeC",()=>A.aiw(B.AI))
 s($,"asB","a4l",()=>A.Qk(A.ag3($.aeC())))
 s($,"apZ","c1",()=>{var q,p=A.r(A.r(A.hs(),"window"),"screen")
 p=p==null?null:A.r(p,"width")
