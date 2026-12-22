@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wichtel-App</title>
+<meta name="claude:search" content="Wichtel-App auf Deutsch (Secret Santa): Namen eintragen, einstellen, wie viele Personen jeder beschenkt, und zufällig auslosen. Jeder Teilnehmer bekommt einen eigenen Link oder QR-Code und packt auf dem Handy ein gezeichnetes Geschenk aus, in dem nur seine Wichtel stehen. Rotes Geschenkpapier mit weißen Anhängern.">
+<style>
+@font-face{font-family:Grandstander;src:url(grandstander.woff2) format('woff2');font-weight:800;font-display:swap}
+:root{color-scheme:light dark;
+ --bg:light-dark(#c4202f,#5c0d18);--dot:light-dark(#d23a47,#6d1623);--auf:#fff;
+ --karte:light-dark(#fff,#2a1115);--ink:light-dark(#2b0a0f,#fbeceb);--leise:light-dark(#6f4a4e,#d0aeb0);--linie:light-dark(#ecd9d8,#4d2930);
+ --gold:#ffcf5c;--auf-gold:#3a1206;--rot:light-dark(#b0162a,#ff9a9f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg) radial-gradient(var(--dot) 5px,transparent 5.5px) 0 0/44px 44px;color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:540px;margin:auto;padding:28px 16px 48px}
+h1,h2,.name{font-family:Grandstander,"Trebuchet MS",sans-serif;font-weight:800;line-height:1.1;margin:0;overflow-wrap:anywhere}
+h1{font-size:40px;color:var(--auf);text-wrap:balance}
+h2{font-size:23px}
+p{margin:0}
+header p{color:var(--auf);margin-top:8px}
+section{background:var(--karte);border-radius:20px;padding:20px;margin-top:20px}
+.zeile{display:flex;gap:10px;align-items:center}.zeile>:first-child{flex:1}
+.leise{color:var(--leise);font-size:15px}
+.meldung{color:var(--rot);font-size:15px;min-height:1.5em;margin-top:6px}
+button{font:inherit;font-weight:650;border:0;border-radius:12px;min-height:46px;padding:8px 16px;cursor:pointer;background:var(--linie);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.haupt{background:var(--gold);color:var(--auf-gold)}
+.gross{width:100%;min-height:58px;font-size:19px;margin-top:20px}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+section :focus-visible{outline-color:var(--rot)}
+input{font:inherit;width:100%;min-height:46px;padding:8px 14px;border:2px solid var(--linie);border-radius:12px;background:transparent;color:inherit}
+form{margin-top:12px}
+ul{list-style:none;margin:0;padding:0}
+#namen{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#namen li{display:flex;align-items:center;background:var(--linie);border-radius:12px;padding-left:14px;max-width:100%;overflow-wrap:anywhere}
+#namen button{min-width:44px;padding:0;font-size:22px;font-weight:400}
+.zahl{font:800 30px/1 Grandstander,sans-serif;min-width:1.6em;text-align:center}
+.rund{width:48px;height:48px;padding:0;font-size:26px}
+#lose li{padding:14px 0;border-top:1px solid var(--linie)}#lose li:first-child{border:0}
+#lose .name{font-size:21px}
+#lose .zeile+div{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#lose .zeile+div>*{flex:1 1 auto;padding-inline:10px;font-size:16px}
+.qr{margin-top:12px;background:#fff;border-radius:12px;padding:8px}.qr svg{display:block;width:100%;max-width:320px;height:auto;margin:auto}
+.hinweis{background:var(--gold);color:var(--auf-gold)}
+#tipp{min-height:3em}
+#geschenk{background:none;padding:0;width:100%;display:block;margin-top:12px;border-radius:20px}
+#geschenk svg{display:block;overflow:visible;width:100%;max-height:52vh}
+#deckel{transition:transform .6s cubic-bezier(.3,1.4,.6,1);transform-origin:300px 190px}
+.offen #deckel{transform:translate(14px,-40px) rotate(9deg)}
+#anhaenger{text-align:center;padding:26px 20px}
+#anhaenger li{font-size:34px;padding:8px 0;color:var(--rot)}
+.fuss{margin-top:24px;text-align:center}.fuss a{color:var(--auf);display:inline-block;padding:10px}
+@media(prefers-reduced-motion:reduce){#deckel{transition:none}}
+</style>
+</head>
+<body>
+<main id="planen" hidden>
+  <header><h1>Wer bewichtelt wen?</h1><p>Namen eintragen, auslosen und jedem seinen Link schicken.</p></header>
+  <section>
+    <div class="zeile"><h2>Wer macht mit?</h2><span class="leise" id="zaehler"></span></div>
+    <form id="neu" class="zeile"><input id="name" aria-label="Name" placeholder="Name" autocomplete="off" autocapitalize="words" enterkeyhint="done"><button class="haupt">Dazu</button></form>
+    <p class="meldung" id="meldung" role="status"></p>
+    <ul id="namen"></ul>
+  </section>
+  <section class="zeile">
+    <div><h2>Wichtel pro Person</h2><p class="leise" id="erklaerung"></p></div>
+    <button class="rund" id="weniger" aria-label="Weniger">−</button><output class="zahl" id="anzahl"></output><button class="rund" id="mehr" aria-label="Mehr">+</button>
+  </section>
+  <button class="haupt gross" id="losen">Auslosen</button>
+</main>
+
+<main id="verteilen" hidden>
+  <header><h1>Ausgelost!</h1><p>Schick jedem seinen eigenen Link oder lass den QR-Code scannen. Wer wen beschenkt, steht hier nicht, damit du selbst mitspielen kannst.</p></header>
+  <section class="hinweis" id="test" hidden><b>Testversion.</b> Mit „Ansehen“ kannst du alles ausprobieren. Links und QR-Codes für andere Handys gibt es, sobald die App online steht.</section>
+  <section><ul id="lose"></ul></section>
+  <section id="frage" hidden><h2>Auslosung verwerfen?</h2><p style="margin:8px 0 14px">Alle bisher verschickten Links zeigen dann noch das alte Ergebnis. Du musst jedem einen neuen schicken.</p><div class="zeile"><button id="ja" class="haupt">Verwerfen</button><button id="nein">Abbrechen</button></div></section>
+  <div class="fuss"><button id="zurueck">Namen ändern oder neu auslosen</button></div>
+</main>
+
+<main id="auspacken" hidden>
+  <header><h1 id="hallo"></h1><p id="tipp"></p></header>
+  <button id="geschenk" aria-label="Geschenk auspacken">
+    <svg viewBox="0 0 400 330" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f3dcc0"/></linearGradient><linearGradient id="b" x1="0" x2="1"><stop offset="0" stop-color="#ffd976"/><stop offset="1" stop-color="#e9a52f"/></linearGradient></defs>
+      <ellipse cx="205" cy="312" rx="160" ry="13" fill="#000" opacity=".22"/>
+      <path d="M78 165h244v128q0 16-16 16H94q-16 0-16-16z" fill="url(#g)"/>
+      <path d="M262 165h60v128q0 16-16 16h-44z" fill="#d9b48c" opacity=".4"/>
+      <path d="M78 165h244v18H78z" fill="#8a5a3a" opacity=".3"/>
+      <path d="M176 165h48v144h-48z" fill="url(#b)"/>
+      <g id="deckel">
+        <rect x="62" y="116" width="276" height="56" rx="12" fill="url(#g)"/><path d="M262 116h64q12 0 12 12v32q0 12-12 12h-64z" fill="#d9b48c" opacity=".35"/>
+        <path d="M176 116h48v56h-48z" fill="url(#b)"/>
+        <path d="M198 112C150 118 92 100 98 62c5-34 78-22 102 46z" fill="#ffcf5c"/><path d="M192 104c-32-4-68-14-66-34 2-16 44-8 66 34z" fill="#b87414"/>
+        <path d="M202 112c48 6 106-12 100-50-5-34-78-22-102 46z" fill="#f0b23c"/><path d="M208 104c32-4 68-14 66-34-2-16-44-8-66 34z" fill="#9c5f0e"/>
+        <rect x="180" y="88" width="40" height="34" rx="12" fill="#ffdf8f"/>
+      </g>
+    </svg>
+  </button>
+  <section id="anhaenger" hidden aria-live="polite"><h2 id="titel"></h2><ul id="wichtel"></ul><p class="leise">Pst, nicht weitersagen!</p></section>
+  <button class="gross" id="einpacken" hidden>Wieder einpacken</button>
+  <div class="fuss"><a href="#" id="heim"></a></div>
+</main>
+
+<main id="kaputt" hidden>
+  <header><h1>Dieser Link ist unvollständig</h1><p>Beim Kopieren ist wohl etwas verloren gegangen. Bitte lass dir deinen Link noch einmal schicken.</p></header>
+  <div class="fuss"><a href="#">Zur Startseite</a></div>
+</main>
+
+<script src="qrcode.js"></script>
+<script src="wichteln.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), W = Wichteln, KEY = 'wichtel-app';
+const eingebettet = self !== top;   // in der Vorschau ist die eigene Adresse nicht teilbar
+let offen = '';   // über „Ansehen“ geöffnetes Los, ohne die Adresse zu ändern
+let z = { namen: [], anzahl: 1, lose: null };   // lose: [{ von, code, ok }]
+
+const gueltig = d => d && Array.isArray(d.namen) && Number.isInteger(d.anzahl);
+const lade = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
+const sichere = () => { try { localStorage.setItem(KEY, JSON.stringify(z)); } catch {} };
+const link = code => location.href.split('#')[0] + '#' + code;
+const el = (tag, text, props = {}) => Object.assign(document.createElement(tag), { textContent: text }, props);
+const hoechstens = () => Math.max(1, z.namen.length - 1);
+
+function planen() {
+  const n = z.namen.length;
+  z.anzahl = Math.min(z.anzahl, hoechstens());
+  $('zaehler').textContent = n === 1 ? '1 Person' : n + ' Personen';
+  $('namen').replaceChildren(...z.namen.map((name, i) => {
+    const li = el('li', name), x = el('button', '×', { type: 'button', ariaLabel: name + ' entfernen' });
+    x.onclick = () => { z.namen.splice(i, 1); $('meldung').textContent = ''; aendern(); };
+    li.append(x); return li;
+  }));
+  $('anzahl').textContent = z.anzahl;
+  $('erklaerung').textContent = z.anzahl === 1 ? 'Jeder beschenkt eine Person.' : `Jeder beschenkt ${z.anzahl} Personen.`;
+  $('weniger').disabled = z.anzahl <= 1;
+  $('mehr').disabled = z.anzahl >= hoechstens();
+  $('losen').disabled = n < W.MIN;
+  const fehlt = W.MIN - n;
+  $('losen').textContent = fehlt > 0 ? `Noch ${fehlt} ${fehlt === 1 ? 'Name' : 'Namen'} bis zur Auslosung` : 'Auslosen';
+}
+function aendern() { sichere(); planen(); }
+
+function dazu() {
+  const { neu, doppelt } = W.neueNamen($('name').value, z.namen);
+  z.namen.push(...neu); $('name').value = '';
+  $('meldung').textContent = doppelt.length ? `${doppelt.join(', ')} ${doppelt.length > 1 ? "sind" : "ist"} schon dabei. Nimm bei gleichen Namen einen Zusatz, etwa „Anna M.“.` : '';
+  aendern();
+}
+
+function qr(code) {
+  const q = qrcode(0, 'L'); q.addData(link(code)); q.make();
+  const d = el('div', '', { className: 'qr' }); d.innerHTML = q.createSvgTag({ cellSize: 4, margin: 16, scalable: true }); return d;
+}
+
+function verteilen() {
+  $('test').hidden = !eingebettet; $('frage').hidden = true;
+  $('lose').replaceChildren(...z.lose.map(l => {
+    const li = el('li', ''), kopf = el('div', '', { className: 'zeile' }), knoepfe = el('div', '');
+    const status = el('span', l.ok ? 'Verschickt' : '', { className: 'leise' });
+    kopf.append(el('div', l.von, { className: 'name' }), status);
+    const fertig = t => { status.textContent = t; l.ok = true; sichere(); };
+    if (!eingebettet) {
+      const teilen = el('button', navigator.share ? 'Link teilen' : 'Link kopieren', { className: 'haupt' });
+      teilen.onclick = async () => {
+        const url = link(l.code), text = `Hallo ${l.von}, hier erfährst du, wen du bewichtelst:`;
+        try {
+          if (navigator.share) { await navigator.share({ text, url }); fertig('Verschickt'); }
+          else { await navigator.clipboard.writeText(`${text} ${url}`); fertig('Kopiert'); }
+        } catch (e) {
+          if (e.name === 'AbortError' || li.querySelector('input')) return;
+          const feld = el('input', '', { value: url, readOnly: true, ariaLabel: 'Link für ' + l.von });
+          feld.style.marginTop = '10px'; li.append(feld); feld.select();
+          status.textContent = 'Bitte von Hand kopieren';
+        }
+      };
+      const zeigen = el('button', 'QR-Code');
+      zeigen.onclick = () => {
+        const da = li.querySelector('.qr');
+        document.querySelectorAll('.qr').forEach(x => x.remove());
+        if (!da) li.append(qr(l.code));
+      };
+      knoepfe.append(teilen, zeigen);
+    }
+    knoepfe.append(el('button', 'Ansehen', { onclick: () => { offen = l.code; zeigeAnsicht(); } }));
+    li.append(kopf, knoepfe); return li;
+  }));
+}
+
+function geschenk(los) {
+  const viele = los.an.length > 1;
+  $('hallo').textContent = `Hallo ${los.von}!`;
+  $('titel').textContent = viele ? 'Du bewichtelst' : 'Du beschenkst';
+  $('wichtel').replaceChildren(...los.an.map(n => el('li', n, { className: 'name' })));
+  $('heim').textContent = z.lose ? 'Zur Übersicht' : 'Eigene Wichtelrunde starten';
+  const zeige = offen => {
+    $('auspacken').classList.toggle('offen', offen);
+    $('anhaenger').hidden = $('einpacken').hidden = !offen;
+    $('geschenk').disabled = offen; $('geschenk').style.opacity = 1;
+    $('tipp').textContent = offen ? '' : 'Tippe auf das Geschenk, wenn niemand mitliest.';
+  };
+  $('geschenk').onclick = () => zeige(true);
+  $('einpacken').onclick = () => zeige(false);
+  zeige(false);
+}
+
+function zeigeAnsicht() {
+  const code = offen || location.hash.slice(1), los = code && W.auspacken(code);
+  const ansicht = los ? 'auspacken' : code ? 'kaputt' : z.lose ? 'verteilen' : 'planen';
+  for (const m of document.querySelectorAll('main')) m.hidden = m.id !== ansicht;
+  ({ planen, verteilen, auspacken: () => geschenk(los), kaputt() {} })[ansicht]();
+  scrollTo(0, 0);
+}
+
+$('neu').onsubmit = e => { e.preventDefault(); dazu(); $('name').focus(); };
+$('name').onpaste = e => {   // ganze Namensliste einfügen
+  const t = e.clipboardData.getData('text');
+  if (/[\n,;]/.test(t.trim())) { e.preventDefault(); $('name').value += t; dazu(); }
+};
+$('weniger').onclick = () => { z.anzahl--; aendern(); };
+$('mehr').onclick = () => { z.anzahl++; aendern(); };
+$('losen').onclick = () => {
+  if ($('name').value.trim()) { dazu(); if ($('meldung').textContent) return; }
+  z.lose = W.losen(z.namen, z.anzahl).map(l => ({ von: l.von, code: W.packen(l), ok: false }));
+  sichere(); zeigeAnsicht();
+};
+$('zurueck').onclick = () => { $('frage').hidden = false; $('frage').scrollIntoView({ block: 'center' }); };
+$('nein').onclick = () => { $('frage').hidden = true; };
+$('ja').onclick = () => { z.lose = null; sichere(); zeigeAnsicht(); };
+$('heim').onclick = e => { if (offen) { e.preventDefault(); offen = ''; zeigeAnsicht(); } };
+addEventListener('hashchange', () => { offen = ''; zeigeAnsicht(); });
+
+const hot = window.claude?.hot;
+hot?.snapshot(() => ({ z, name: $('name').value }));
+const start = d => { const s = d?.z ?? lade(); if (gueltig(s)) z = s; $('name').value = d?.name ?? ''; zeigeAnsicht(); };
+hot?.ready ? hot.ready(start) : start(hot?.data);
+}
+</script>
+</body>
+</html>
